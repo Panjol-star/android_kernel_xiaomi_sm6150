@@ -16,7 +16,7 @@ on:
           - phoenix
           - davinci
       WITH_KSU:
-        description: 'Aktifkan KernelSU (BakaSU)'
+        description: 'Aktifkan Manager root'
         required: true
         default: false
         type: boolean
@@ -54,7 +54,7 @@ jobs:
       - name: Setup KernelSU
         if: ${{ github.event.inputs.WITH_KSU == 'true' }}
         run: |
-          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
+          curl -LSs "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -
 
       - name: Setup Clang
         run: |
