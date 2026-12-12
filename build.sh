@@ -24,8 +24,8 @@ ZIPNAME="${DEVICE}-$(date '+%Y%m%d-%H%M').zip"
 export ARCH=arm64
 export KBUILD_BUILD_USER=runner
 export KBUILD_BUILD_HOST=github@workflows
-export KBUILD_LOCALVERSION="${KBUILD_LOCALVERSION:--Custom}"
-export LOCALVERSION="$KBUILD_LOCALVERSION"
+#export KBUILD_LOCALVERSION="${KBUILD_LOCALVERSION:--Custom}"
+#export LOCALVERSION="$KBUILD_LOCALVERSION"
 
 # Menyesuaikan path clang dengan direktori hasil clone di GitHub Actions
 export PATH="${PWD}/clang/bin:$PATH"

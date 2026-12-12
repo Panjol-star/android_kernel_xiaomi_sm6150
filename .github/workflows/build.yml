@@ -15,11 +15,12 @@ on:
           - toco
           - phoenix
           - davinci
-      localversion:
-        description: 'KBUILD_LOCALVERSION (contoh: -Custom)'
-        required: false
-        default: '-Custom'
-        type: string
+#      localversion:
+#        description: 'KBUILD_LOCALVERSION (contoh: -Custom)'
+#        required: false
+#        default: '-Custom'
+#        type: string
+
 jobs:
   build:
     name: Build Custom Kernel
@@ -44,7 +45,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt install -y bc bison build-essential ccache curl erofs-utils flex g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick kmod protobuf-compiler python3-protobuf lib32readline-dev lib32z1-dev libdw-dev libelf-dev libgnutls28-dev lz4 libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc xxd zip zlib1g-dev
-            
+
       - name: Setup Clang
         run: |
           echo "Cloning Clang..."
