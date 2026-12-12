@@ -38,16 +38,7 @@ fi
 echo -e "\nStarting compilation for $DEVICE...\n"
 
 mkdir -p out
-ARCH=arm64 LLVM=1 LLVM_IAS=1 ./scripts/kconfig/merge_config.sh -O out \
-  arch/arm64/configs/vendor/sdmsteppe-perf_defconfig \
-  arch/arm64/configs/vendor/${DEVICE}.config
-./scripts/config --file out/.config --set-str CONFIG_LOCALVERSION ""
-make ARCH=arm64 LLVM=1 LLVM_IAS=1 O=out olddefconfig
-
-echo "=== Cek CONFIG_LOCALVERSION ==="
-rg -i "CONFIG_LOCALVERSION" out/.config || grep -i "CONFIG_LOCALVERSION" out/.config
-echo "==============================="
-
+make ARCH=arm64 LLVM=1 LLVM_IAS=1 O=out vendor/courbet_defconfig
 make -j$(nproc) \
     O=out \
     ARCH=arm64 \
