@@ -52,6 +52,8 @@
 
 #include "gf_spi.h"
 
+extern int dsi_bridge_interface_enable(int timeout);
+
 #if defined(USE_SPI_BUS)
 #include <linux/spi/spi.h>
 #include <linux/spi/spidev.h>
