@@ -15,6 +15,11 @@ on:
           - toco
           - phoenix
           - davinci
+      WITH_KSU:
+        description: 'Aktifkan KernelSU (BakaSU)'
+        required: true
+        default: false
+        type: boolean
 #      localversion:
 #        description: 'KBUILD_LOCALVERSION (contoh: -Custom)'
 #        required: false
@@ -46,6 +51,11 @@ jobs:
           sudo apt-get update
           sudo apt install -y bc bison build-essential ccache curl erofs-utils flex g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick kmod protobuf-compiler python3-protobuf lib32readline-dev lib32z1-dev libdw-dev libelf-dev libgnutls28-dev lz4 libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc xxd zip zlib1g-dev
 
+      - name: Setup KernelSU
+        if: ${{ github.event.inputs.WITH_KSU == 'true' }}
+        run: |
+          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
+
       - name: Setup Clang
         run: |
           echo "Cloning Clang..."
@@ -54,8 +64,9 @@ jobs:
 
       - name: Compile Kernel
         env:
-           DEVICE: ${{ github.event.inputs.device }}
-           KBUILD_LOCALVERSION: ${{ github.event.inputs.localversion }}
+          DEVICE: ${{ github.event.inputs.device }}
+          KBUILD_LOCALVERSION: ${{ github.event.inputs.localversion }}
+          WITH_KSU: ${{ github.event.inputs.WITH_KSU }}
         run: |
           chmod +x build.sh
           ./build.sh
@@ -69,3 +80,5 @@ jobs:
           body: |
             **Kernel Build Completed**
             - **Device:** ${{ github.event.inputs.device }}
+            - **KernelSU:** ${{ github.event.inputs.WITH_KSU }}
+
